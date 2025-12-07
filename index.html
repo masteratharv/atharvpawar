@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atharv Pawar | Class 10 Student</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid #1f2937;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 0.12rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #38bdf8;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    /* Home */
+    #home {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw + 1rem, 2.8rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span {
+      color: #38bdf8;
+    }
+
+    .hero-subtitle {
+      color: #9ca3af;
+      font-size: 0.98rem;
+      max-width: 32rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      font-size: 0.8rem;
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+    }
+
+    .btn-outline {
+      border: 1px solid #374151;
+      color: #e5e7eb;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #38bdf8;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.28), transparent),
+                  radial-gradient(circle at bottom, rgba(34, 197, 94, 0.2), transparent),
+                  #020617;
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+      padding: 1.5rem;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      margin-bottom: 0.6rem;
+      background: #020617;
+    }
+
+    .hero-info {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    /* Section headers */
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 0.9rem;
+      border: 1px solid #1f2937;
+      padding: 1.4rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .about-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .about-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .about-list span {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Interests */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .chips {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      background: #020617;
+    }
+
+    /* Fun / More */
+    .fun-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .fun-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Travel list */
+    .travel-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.4rem 1rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-item {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item span {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.15rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: 1.2rem 0 1.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        font-size: 0.8rem;
+        gap: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">ATHARV<span>.PAWAR</span></div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#travel">Travel</a>
+        <a href="#nature">Nature</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <div class="container hero">
+      <div>
+        <p class="tag">🎒 Class 10 · Ramagya School</p>
+        <h1 class="hero-title">
+          This is Atharv's Home Page.
+        </h1>
+        <p class="hero-subtitle">
+          Atharv Pawar is a class 10 student at Ramagya School who enjoys cooking tasty food,
+          going on road trips with family, cycling around, and spending time in nature.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Class 10 student</span>
+          <span class="tag">Home chef</span>
+          <span class="tag">Cycling & cars</span>
+          <span class="tag">Nature lover</span>
+        </div>
+        <div class="btn-row">
+          <a href="#about" class="btn btn-primary">Know more about Atharv</a>
+          <a href="#contact" class="btn btn-outline">Say hello</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="avatar">A</div>
+        <div class="hero-info">Name: Atharv Pawar</div>
+        <div class="hero-info">School: Ramagya School · Class 10</div>
+        <div class="hero-info">Loves: Cooking, cycling, cars, road trips, and trees</div>
+        <p class="hero-note">
+          This page is Atharv’s space to share his hobbies, travel memories, and the story of
+          a special neem tree called Tukku.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Atharv</h2>
+      <p class="section-subtitle">
+        A quick introduction to Atharv’s school life and his favourite things.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>School profile</h3>
+          <p style="margin-top:0.5rem;font-size:0.9rem;">
+            Atharv is a cheerful class 10 student at Ramagya School who balances studies,
+            hobbies, and family time with a positive attitude.
+          </p>
+          <ul class="about-list" style="margin-top:0.6rem;">
+            <li><span>Class:</span> 10</li>
+            <li><span>School:</span> Ramagya School</li>
+            <li><span>Favourite areas:</span> Practical learning, science, and creative activities</li>
+            <li><span>Free time:</span> Cooking experiments, cycling, and planning trips</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <div class="container">
+      <h2 class="section-title">Interests</h2>
+      <p class="section-subtitle">
+        Things Atharv enjoys doing, learning, and talking about.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Cooking favourites</h3>
+          <p style="margin-top:0.4rem;font-size:0.9rem;">
+            Atharv loves cooking and can prepare many tasty dishes for family and friends.
+          </p>
+          <div class="chips">
+            <span class="chip">Maggi</span>
+            <span class="chip">Tea</span>
+            <span class="chip">Coffee</span>
+            <span class="chip">Raita</span>
+            <span class="chip">Bhel</span>
+            <span class="chip">Sandwiches</span>
+            <span class="chip">Parantha</span>
+            <span class="chip">Paneer dishes</span>
+            <span class="chip">Poha</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sports & fun</h3>
+          <p style="margin-top:0.4rem;font-size:0.9rem;">
+            Moving around and exploring new places keep Atharv happy and energized.
+          </p>
+          <div class="chips">
+            <span class="chip">Cycling</span>
+            <span class="chip">Road trips</span>
+            <span class="chip">Long drives</span>
+            <span class="chip">Watching cars</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Likes & favourites</h3>
+          <p style="margin-top:0.4rem;font-size:0.9rem;">
+            Atharv enjoys simple joys like good food, fresh air, and green surroundings.
+          </p>
+          <div class="chips">
+            <span class="chip">Paneer</span>
+            <span class="chip">Poha</span>
+            <span class="chip">Family time</span>
+            <span class="chip">Nature walks</span>
+            <span class="chip">Trees & plants</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel -->
+  <section id="travel">
+    <div class="container">
+      <h2 class="section-title">Travel memories</h2>
+      <p class="section-subtitle">
+        Atharv enjoys road trips with his family and has visited many beautiful places in India.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Places he has visited</h3>
+          <ul class="travel-list" style="margin-top:0.6rem;">
+            <li>Kasauli</li>
+            <li>Nainital</li>
+            <li>Shimla</li>
+            <li>Dehradun</li>
+            <li>Rishikesh</li>
+            <li>Mcleodganj</li>
+            <li>Naukuchiataal</li>
+            <li>Bikaner</li>
+            <li>Jaipur</li>
+            <li>Bhopal</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Why he loves travel</h3>
+          <ul class="fun-list" style="margin-top:0.6rem;">
+            <li>He enjoys long road trips with his family.</li>
+            <li>He likes watching mountains, rivers, and green fields from the car.</li>
+            <li>He loves trying different local foods in new cities.</li>
+            <li>He feels happy and relaxed when surrounded by nature.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nature & Tukku -->
+  <section id="nature">
+    <div class="container">
+      <h2 class="section-title">Nature & Tukku</h2>
+      <p class="section-subtitle">
+        Atharv is a true nature lover and has a special bond with a neem tree he has adopted.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Love for nature</h3>
+          <ul class="fun-list" style="margin-top:0.6rem;">
+            <li>He enjoys being outdoors, breathing fresh air, and watching trees and plants.</li>
+            <li>He likes calm green spaces more than crowded places.</li>
+            <li>Nature trips and hill stations are some of his favourite holidays.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Tukku · the neem tree</h3>
+          <ul class="fun-list" style="margin-top:0.6rem;">
+            <li>Atharv has adopted a neem tree outside his apartment.</li>
+            <li>He has lovingly named the tree <strong>Tukku</strong>.</li>
+            <li>He takes good care of Tukku by watering it and checking its leaves.</li>
+            <li>This tree is very special to him and shows how much he cares for nature.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">
+        A simple way for teachers, relatives, or friends to send a message to Atharv.
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="card">
+          <h3>Send a message</h3>
+          <!-- Static form; connect to a service or backend later -->
+          <form>
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="email">Your email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="msg">Message for Atharv</label>
+              <textarea id="msg" placeholder="Write your message here"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Atharv Pawar · Class 10 student page.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
